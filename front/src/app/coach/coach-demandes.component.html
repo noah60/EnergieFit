@@ -1,0 +1,32 @@
+<div class="container my-5">
+  <h2 class="fw-bold mb-4">Demandes d'accompagnement</h2>
+  <p class="text-muted">Acceptez ou refusez les demandes de sportifs.</p>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Sportif</th>
+          <th>Objectif</th>
+          <th>Niveau</th>
+          <th>Coach souhaité</th>
+          <th>Statut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let demande of demandes">
+          <td>{{ demande.prenom }} {{ demande.nom }}</td>
+          <td>{{ demande.objectifSportif }}</td>
+          <td>{{ demande.niveau }}</td>
+          <td>{{ getCoachName(demande.coachId) }}</td>
+          <td>{{ demande.statut }}</td>
+          <td>
+            <button class="btn btn-success btn-sm me-2" (click)="accepter(demande)" *ngIf="demande.statut !== 'Acceptée'">Accepter</button>
+            <button class="btn btn-danger btn-sm" (click)="refuser(demande)" *ngIf="demande.statut !== 'Refusée'">Refuser</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

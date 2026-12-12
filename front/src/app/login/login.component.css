@@ -1,0 +1,10 @@
+.login-container {
+  max-width: 360px;
+  margin: 24px auto;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.login-container label { display:block; margin-top:8px; }
+.login-container input { width:100%; padding:6px; margin-top:4px }
+.login-container .error { color: #b00020; margin-top: 8px }

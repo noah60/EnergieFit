@@ -1,0 +1,206 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <h1 class="mb-4 fw-bold text-center" style="background: linear-gradient(135deg, #DC143C, #1E90FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{ isEditMode ? 'Modifier votre profil sportif' : 'Créer votre profil EnergieFit' }}</h1>
+      <p class="text-center text-muted mb-5">
+        {{ isEditMode ? 'Mettez à jour vos informations personnelles et vos objectifs.' : 'Complétez le formulaire ci-dessous pour créer votre profil et trouver le coach parfait.' }}
+      </p>
+
+      <div class="text-center mb-4" *ngIf="isEditMode">
+        <a [routerLink]="['/sportifs', sportifId]" class="btn btn-outline-secondary">
+          Annuler la modification
+        </a>
+      </div>
+
+      <!-- Success Message -->
+      <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="successMessage">
+        <i class="bi bi-check-circle"></i>
+        <strong class="ms-2">Succès!</strong> {{ successMessageText }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="alert alert-danger" role="alert" *ngIf="saveError">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span class="ms-2">{{ saveError }}</span>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="formulaire" (ngSubmit)="submit()" novalidate class="bg-light p-4 rounded">
+        <div class="text-center mb-4">
+          <div class="position-relative d-inline-block">
+            <img [src]="avatarPreviewUrl"
+                 class="rounded-circle border border-secondary mb-3"
+                 alt="Aperçu avatar"
+                 width="120"
+                 height="120">
+            <div *ngIf="imageFetching" class="position-absolute top-50 start-50 translate-middle">
+              <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Chargement...</span></div>
+            </div>
+          </div>
+          <p class="mb-0 text-muted small">Aperçu de votre avatar de profil</p>
+        </div>
+
+        <div class="mb-4">
+          <label for="avatarFile" class="form-label fw-bold">Photo de profil (optionnelle)</label>
+          <input
+            class="form-control"
+            type="file"
+            id="avatarFile"
+            accept="image/*"
+            (change)="handleAvatarChange($event)">
+          <div class="form-text">Sélectionnez une image pour personnaliser votre profil. Si aucun fichier n'est choisi, un avatar libre de droits sera généré automatiquement.</div>
+          <button *ngIf="selectedAvatarUrl" type="button" class="btn btn-link p-0 mt-2" (click)="clearAvatarSelection()">
+            Réinitialiser l'avatar généré
+          </button>
+        </div>
+
+        <!-- Unsplash selection -->
+        <div class="mb-4">
+          <label class="form-label fw-bold">Choisir un avatar libre d'accès</label>
+          <div class="d-flex flex-wrap gap-2">
+              <img *ngFor="let opt of unsplashOptions"
+                [src]="opt.preview"
+                (click)="selectUnsplash(opt.remote)"
+                class="rounded-circle"
+                width="72" height="72"
+                [style.border]="(selectedRemote===opt.remote ? '3px solid #0d6efd' : '3px solid transparent')"
+                style="cursor:pointer; object-fit:cover">
+          </div>
+          <div class="form-text mt-2">Images libres d'accès via Unsplash (source: source.unsplash.com)</div>
+        </div>
+
+        <!-- Nom -->
+        <div class="mb-3">
+          <label for="nom" class="form-label fw-bold">Nom <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            id="nom"
+            formControlName="nom"
+            placeholder="Entrez votre nom"
+            [class.is-invalid]="isFieldInvalid('nom')">
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('nom')">
+            <small *ngIf="f['nom'].errors?.['required']">Le nom est obligatoire.</small>
+            <small *ngIf="f['nom'].errors?.['minlength']">Le nom doit contenir au moins 2 caractères.</small>
+          </div>
+        </div>
+
+        <!-- Prénom -->
+        <div class="mb-3">
+          <label for="prenom" class="form-label fw-bold">Prénom <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            id="prenom"
+            formControlName="prenom"
+            placeholder="Entrez votre prénom"
+            [class.is-invalid]="isFieldInvalid('prenom')">
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('prenom')">
+            <small *ngIf="f['prenom'].errors?.['required']">Le prénom est obligatoire.</small>
+            <small *ngIf="f['prenom'].errors?.['minlength']">Le prénom doit contenir au moins 2 caractères.</small>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            formControlName="email"
+            placeholder="exemple@email.com"
+            [class.is-invalid]="isFieldInvalid('email')">
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('email')">
+            <small *ngIf="f['email'].errors?.['required']">L'email est obligatoire.</small>
+            <small *ngIf="f['email'].errors?.['email']">Veuillez entrer une adresse email valide.</small>
+          </div>
+        </div>
+
+        <!-- Objectif Sportif -->
+        <div class="mb-3">
+          <label for="objectifSportif" class="form-label fw-bold">Préférence de contenu <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            id="objectifSportif"
+            formControlName="objectifSportif"
+            placeholder="Ex: Drame, Science-fiction, Documentaire"
+            [class.is-invalid]="isFieldInvalid('objectifSportif')">
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('objectifSportif')">
+            <small *ngIf="f['objectifSportif'].errors?.['required']">La préférence est obligatoire.</small>
+            <small *ngIf="f['objectifSportif'].errors?.['minlength']">Veuillez décrire votre préférence (minimum 5 caractères).</small>
+          </div>
+        </div>
+
+        <!-- Niveau -->
+        <div class="mb-3">
+          <label for="niveau" class="form-label fw-bold">Plan <span class="text-danger">*</span></label>
+          <select
+            class="form-select"
+            id="niveau"
+            formControlName="niveau"
+            [class.is-invalid]="isFieldInvalid('niveau')">
+            <option value="">-- Sélectionnez votre plan --</option>
+            <option value="Débutant">Débutant</option>
+            <option value="Intermédiaire">Intermédiaire</option>
+            <option value="Avancé">Avancé</option>
+          </select>
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('niveau')">
+            <small>Veuillez sélectionner votre niveau.</small>
+          </div>
+        </div>
+
+        <!-- Coach Souhaité -->
+        <div class="mb-3">
+          <label for="coachId" class="form-label fw-bold">Coach souhaité <span class="text-danger">*</span></label>
+          <select
+            class="form-select"
+            id="coachId"
+            formControlName="coachId"
+            [class.is-invalid]="isFieldInvalid('coachId')">
+            <option value="">-- Sélectionnez un coach --</option>
+            <option *ngFor="let coach of coachs" [value]="coach.id">
+              {{ coach.nom }} - {{ coach.specialite }}
+            </option>
+          </select>
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('coachId')">
+            <small>Veuillez sélectionner un coach.</small>
+          </div>
+        </div>
+
+        <!-- Commentaire -->
+        <div class="mb-4">
+          <label for="commentaire" class="form-label fw-bold">Commentaire ou demande spéciale</label>
+          <textarea
+            class="form-control"
+            id="commentaire"
+            formControlName="commentaire"
+            rows="4"
+            placeholder="Décrivez vos besoins spécifiques ou toute information additionnelle..."
+            [class.is-invalid]="isFieldInvalid('commentaire')">
+          </textarea>
+          <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('commentaire')">
+            <small>Le commentaire doit contenir au moins 10 caractères.</small>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg w-100"
+          [disabled]="formulaire.invalid || isSaving">
+          <i class="bi bi-check-circle"></i>
+          <span *ngIf="!isSaving">{{ isEditMode ? 'Enregistrer les modifications' : 'Créer mon profil' }}</span>
+          <span *ngIf="isSaving">Enregistrement en cours...</span>
+        </button>
+      </form>
+
+      <!-- Help Text -->
+      <p class="text-center text-muted mt-4 small">
+        <span class="text-danger">*</span> Champs obligatoires
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,2 @@
+.messages-list { max-height: 60vh; overflow: auto; }
+.message { margin-bottom: 0.5rem; }

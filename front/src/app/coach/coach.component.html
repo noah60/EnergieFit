@@ -1,0 +1,49 @@
+<div class="container my-5">
+  <h1 class="mb-4 fw-bold" style="background: linear-gradient(135deg, #DC143C, #1E90FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 2.5rem;">Nos Coachs</h1>
+
+  <!-- Search Bar -->
+  <div class="mb-4">
+    <input
+      type="text"
+      class="form-control form-control-lg"
+      placeholder="Chercher un coach (nom, spécialité ou disponibilité)..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearchChange()">
+  </div>
+
+  <!-- Coaches List -->
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let coach of filteredCoachs">
+      <div class="card h-100 border-0 shadow-sm hover-shadow">
+        <div class="bg-primary text-white text-center py-4">
+          <img [src]="coach.avatarUrl | avatar:coach.nom"
+               class="rounded-circle border border-white" alt="Avatar {{ coach.nom }}" width="96" height="96">
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">{{ coach.nom }}</h5>
+          <p class="text-primary fw-bold mb-2">{{ coach.specialite }}</p>
+          
+          <div class="mb-3">
+            <small class="text-muted d-block">
+              <strong>Année:</strong> {{ coach.experience }}
+            </small>
+            <small class="text-muted d-block">
+              <strong>Durée:</strong> {{ coach.disponibilite }}
+            </small>
+          </div>
+
+          <p class="card-text text-muted small flex-grow-1">{{ coach.description }}</p>
+
+          <a [routerLink]="['/coachs', coach.id]" class="btn btn-primary w-100 mt-auto">
+            Voir les détails
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div class="alert alert-info text-center mt-5" *ngIf="filteredCoachs.length === 0">
+    <p class="mb-0">Aucun coach ne correspond à votre recherche.</p>
+  </div>
+</div>

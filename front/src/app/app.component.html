@@ -1,0 +1,61 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/accueil">
+      <img src="assets/logo-energiefit.svg" alt="EnergieFit Logo" width="40" height="40" class="me-2">
+      <span>EnergieFit</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/accueil" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            Accueil
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isCoach()">
+          <a class="nav-link" routerLink="/coachs" routerLinkActive="active">
+            Coachs
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isSportif()">
+          <a class="nav-link" routerLink="/sportifs" routerLinkActive="active">
+            Sportifs
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isSportif()">
+          <a class="nav-link" routerLink="/creer-profil" routerLinkActive="active">
+            Créer un profil
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isCoach()">
+          <a class="nav-link" routerLink="/utilisateurs" routerLinkActive="active">
+            Utilisateurs
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isCoach()">
+          <a class="nav-link" routerLink="/coach-demandes" routerLinkActive="active">
+            Demandes Coach
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="!auth.isLoggedIn()">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">
+            Connexion
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isLoggedIn()">
+          <a class="nav-link" routerLink="/messages" routerLinkActive="active">
+            Messagerie
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="auth.isLoggedIn()">
+          <button class="btn btn-outline-danger btn-sm ms-2" type="button" (click)="logout()">
+            Déconnexion
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>

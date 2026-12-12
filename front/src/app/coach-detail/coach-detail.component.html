@@ -1,0 +1,55 @@
+<div class="container my-5" *ngIf="coach">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <!-- Header -->
+      <button (click)="goBack()" class="btn btn-secondary mb-3">
+        <i class="bi bi-chevron-left"></i> Retour aux coachs
+      </button>
+
+      <!-- Coach Card -->
+      <div class="card border-0 shadow">
+        <div class="bg-primary text-white text-center py-4">
+          <img [src]="coach.avatarUrl | avatar:coach.nom"
+               class="rounded-circle border border-white mb-3" alt="Avatar {{ coach.nom }}" width="140" height="140">
+        </div>
+        <div class="card-body">
+          <h1 class="card-title fw-bold mb-2">{{ coach.nom }}</h1>
+          <p class="text-primary fw-bold h5 mb-4">{{ coach.specialite }}</p>
+
+          <!-- Information Grid -->
+          <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+              <h6 class="text-muted fw-bold">Année</h6>
+              <p class="h5">{{ coach.experience }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+              <h6 class="text-muted fw-bold">Durée</h6>
+              <p class="h5">{{ coach.disponibilite }}</p>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-5">
+            <h6 class="text-muted fw-bold">Synopsis</h6>
+            <p class="h6">{{ coach.description }}</p>
+          </div>
+
+          <!-- Action Button -->
+          <div>
+            <a routerLink="/creer-profil" class="btn btn-primary btn-lg w-100">
+              Regarder maintenant
+            </a>
+          
+            <div class="mt-3">
+              <div class="input-group">
+                <input type="number" class="form-control" placeholder="sportifId" [(ngModel)]="sportifIdForMessage">
+                <a [routerLink]="['/messages']" [queryParams]="{ coachId: coachId, sportifId: sportifIdForMessage }" class="btn btn-outline-primary ms-2">Messages</a>
+              </div>
+              <small class="text-muted">Entrez l'ID du sportif pour ouvrir la conversation.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="container mt-3">
+  <h4>Messagerie</h4>
+  <div *ngIf="!coachId || !sportifId" class="alert alert-warning">Paramètres manquants (coachId et sportifId en query params)</div>
+
+  <div class="mb-3">
+    <div class="row g-2">
+      <div class="col-md-6">
+        <label class="form-label">Coach ID</label>
+        <input class="form-control" type="number" [(ngModel)]="coachId" placeholder="coachId">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Sportif</label>
+        <select class="form-select" [(ngModel)]="sportifId">
+          <option [ngValue]="0">-- Sélectionner un sportif --</option>
+          <option *ngFor="let s of sportifs" [ngValue]="s.id">{{ s.nom }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="mt-2">
+      <button class="btn btn-primary" (click)="loadMessages()" [disabled]="!coachId || !sportifId">Charger la conversation</button>
+    </div>
+  </div>
+
+  <div *ngIf="messages.length">
+    <div *ngFor="let m of messages" class="mb-2">
+      <div [class.text-muted]="m.isRead" class="small">{{ m.createdAt | date:'short' }}</div>
+      <div class="p-2 rounded" [ngClass]="{'bg-light': true}">{{ m.content }}</div>
+    </div>
+  </div>
+
+  <div class="input-group mt-3">
+    <input class="form-control" [(ngModel)]="newText" placeholder="Votre message...">
+    <button class="btn btn-primary" (click)="send()" [disabled]="isSending">Envoyer</button>
+  </div>
+  <div *ngIf="showSent" class="alert alert-success mt-2">Message envoyé</div>
+</div>

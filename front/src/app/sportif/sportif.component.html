@@ -1,0 +1,170 @@
+<div class="container my-5">
+  <h1 class="mb-4 fw-bold" style="background: linear-gradient(135deg, #DC143C, #1E90FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 2.5rem;">Nos Sportifs</h1>
+
+  <!-- Search Bar -->
+  <div class="mb-4">
+    <div class="row g-3">
+      <div class="col-md-5">
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          placeholder="Chercher un sportif (nom, objectif ou coach)..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select form-select-lg" [(ngModel)]="levelFilter" (change)="onFilterChange()">
+          <option value="">Tous les plans</option>
+          <option *ngFor="let niveau of levels" [value]="niveau">{{ niveau }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select form-select-lg" [(ngModel)]="coachFilter" (change)="onFilterChange()">
+          <option value="">Toutes les recommandations</option>
+          <option *ngFor="let coach of coachOptions" [value]="coach">{{ coach }}</option>
+        </select>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button class="btn btn-outline-secondary btn-lg" type="button" (click)="searchTerm=''; levelFilter=''; coachFilter=''; onFilterChange()">
+          <i class="bi bi-x-circle"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-warning d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-circle-fill me-2"></i>
+    <div>{{ errorMessage }}</div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <button class="btn btn-sm btn-outline-primary me-2" (click)="refreshSportifs()" [disabled]="isLoading">
+        <i class="bi bi-arrow-clockwise"></i> Rafraîchir
+      </button>
+      <small>Afficher par page:</small>
+      <select class="form-select d-inline-block w-auto ms-2" [(ngModel)]="pageSize" (change)="changePageSize(pageSize)">
+        <option *ngFor="let s of pageSizes" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+    <div>
+      <small>Trier par:</small>
+      <button class="btn btn-sm" [ngClass]="{ 'btn-secondary': sortField !== 'nom', 'btn-primary': sortField === 'nom' }" (click)="toggleSort('nom')">Nom</button>
+      <button class="btn btn-sm ms-2" [ngClass]="{ 'btn-secondary': sortField !== 'progression', 'btn-primary': sortField === 'progression' }" (click)="toggleSort('progression')">Progression</button>
+    </div>
+  </div>
+
+  <!-- Sportifs List -->
+  <div *ngIf="isLoading" class="text-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-3 mb-0">Chargement des sportifs...</p>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle" *ngIf="filteredSportifs.length > 0 && !isLoading">
+      <thead class="table-light">
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">Nom</th>
+          <th scope="col">Préférence</th>
+          <th scope="col">Plan</th>
+          <th scope="col">Recommandation</th>
+          <th scope="col">Avancement</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sportif of displayedSportifs()">
+          <td class="align-middle" style="width: 64px;">
+            <img [src]="sportif.avatarUrl | avatar:sportif.nom"
+                 class="rounded-circle" alt="Avatar {{ sportif.nom }}" width="48" height="48">
+          </td>
+          <td class="fw-bold">{{ sportif.nom }}</td>
+          <td>{{ sportif.objectif }}</td>
+          <td>
+            <span class="badge bg-info text-dark">{{ sportif.niveau }}</span>
+          </td>
+          <td>{{ getCoachName(sportif.coachId) }}</td>
+          <td>
+            <div class="progress" style="height: 1.5rem; min-width: 100px;">
+              <div class="progress-bar" role="progressbar" [style.width.%]="getProgression(sportif.id)"
+                   [attr.aria-valuenow]="getProgression(sportif.id)" aria-valuemin="0" aria-valuemax="100">
+                {{ getProgression(sportif.id) }}%
+              </div>
+            </div>
+          </td>
+          <td>
+            <a [routerLink]="['/sportifs', sportif.id]" class="btn btn-sm btn-primary">
+              Voir profil
+            </a>
+            <a [routerLink]="['/messages']" [queryParams]="{ coachId: sportif.coachId, sportifId: sportif.id }" class="btn btn-sm btn-secondary ms-2">
+              Messages
+            </a>
+            <button class="btn btn-sm btn-danger ms-2" (click)="promptDelete(sportif.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination controls -->
+  <nav *ngIf="filteredSportifs.length > pageSize" aria-label="Pagination">
+    <ul class="pagination justify-content-center mt-3">
+      <li class="page-item" [class.disabled]="page === 1">
+        <a class="page-link" (click)="changePage(page - 1)">Préc</a>
+      </li>
+      <li class="page-item" *ngFor="let p of [].constructor(totalPages()); let i = index" [class.active]="page === i+1">
+        <a class="page-link" (click)="changePage(i+1)">{{ i+1 }}</a>
+      </li>
+      <li class="page-item" [class.disabled]="page === totalPages()">
+        <a class="page-link" (click)="changePage(page + 1)">Suiv</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Alternate Card View (Mobile) -->
+  <div class="row g-4 d-md-none">
+    <div class="col-12" *ngFor="let sportif of displayedSportifs()">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body text-center">
+          <img [src]="sportif.avatarUrl | avatar:sportif.nom"
+            class="rounded-circle mb-3" alt="Avatar {{ sportif.nom }}" width="96" height="96">
+          <h5 class="card-title fw-bold">{{ sportif.nom }}</h5>
+          <p class="text-muted mb-3">{{ sportif.objectif }}</p>
+          <div class="mb-3 text-start">
+            <p class="mb-2"><strong>Plan:</strong> {{ sportif.niveau }}</p>
+            <p class="mb-2"><strong>Recommandation:</strong> {{ getCoachName(sportif.coachId) }}</p>
+            <p class="mb-0"><strong>Avancement:</strong> {{ getProgression(sportif.id) }}%</p>
+          </div>
+          <a [routerLink]="['/sportifs', sportif.id]" class="btn btn-sm btn-primary w-100">
+            Voir profil
+          </a>
+          <button class="btn btn-sm btn-danger w-100 mt-2" (click)="promptDelete(sportif.id)">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation modal (lightweight) -->
+  <div *ngIf="sportifToDeleteId !== null" class="modal-backdrop d-flex justify-content-center align-items-center">
+    <div class="card p-4" style="width: 420px; z-index: 1050;">
+      <h5 class="mb-3">Confirmer la suppression</h5>
+      <p>Voulez-vous supprimer définitivement ce profil sportif ?</p>
+      <div class="d-flex justify-content-end">
+        <button class="btn btn-secondary me-2" (click)="cancelDelete()">Annuler</button>
+        <button class="btn btn-danger" (click)="confirmDelete()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div class="alert alert-info text-center mt-5" *ngIf="filteredSportifs.length === 0">
+    <p class="mb-0">Aucun sportif ne correspond à votre recherche.</p>
+  </div>
+</div>
