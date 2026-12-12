@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: energiefit-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+
+  - type: web
+    name: energiefit
+    runtime: static
+    rootDir: front
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist/body-coach2/browser
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

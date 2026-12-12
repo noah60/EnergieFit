@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      PORT: 3000
+      DATABASE_PATH: /app/data/energiefit.sqlite
+      JWT_SECRET: change-this-secret-in-production
+    volumes:
+      - backend-data:/app/data
+      - backend-uploads:/app/uploads
+    expose:
+      - "3000"
+
+  frontend:
+    build:
+      context: ./front
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  backend-data:
+  backend-uploads:

@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Builds Angular
+front/dist/
+front/.angular/
+
+# Bases locales
+backend/*.sqlite
+backend/data/
+
+# Environnement
+.env
+.env.local
+
+# Fichiers temporaires
+coverage/
+*.log
+.DS_Store

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dictionnaire de données - EnergieFit</title>
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; background:#fff; color:#111; padding:20px}
+    h1{font-size:20px;margin-bottom:4px}
+    p.lead{margin-top:0;margin-bottom:16px;color:#444}
+    .container{width:1200px}
+    table{border-collapse:collapse;width:100%;margin-bottom:20px;table-layout:fixed}
+    th,td{border:1px solid #d0d7db;padding:8px;text-align:left;vertical-align:top;font-size:12px}
+    th{background:#f5f7f9;font-weight:700}
+    .entity-title{background:#eaf6ee;font-weight:700;font-size:13px;padding:10px;margin-top:18px}
+    .doc{font-size:11px;color:#333}
+    .col-champ{width:140px}
+    .col-format{width:100px}
+    .col-long{width:90px}
+    .col-type{width:90px}
+    .col-calc{width:170px}
+    .col-gestion{width:220px}
+    .col-doc{width:200px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dictionnaire de données — EnergieFit</h1>
+    <p class="lead">Ce dictionnaire reflète les attributs du MCD fourni.</p>
+
+    <!-- Utilisateur -->
+    <div class="entity-title">Utilisateur</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>auto-incrément backend</td><td>unique, obligatoire</td><td class="doc">MCD</td></tr>
+        <tr><td>username</td><td>texte</td><td>3–50</td><td>élémentaire</td><td>—</td><td>obligatoire, unique</td><td class="doc">MCD</td></tr>
+        <tr><td>nom</td><td>texte</td><td>1–100</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">MCD</td></tr>
+        <tr><td>email</td><td>email</td><td>5–254</td><td>élémentaire</td><td>—</td><td>obligatoire, format valide</td><td class="doc">MCD</td></tr>
+        <tr><td>utilisateur_id</td><td>texte</td><td>0–50</td><td>élémentaire</td><td>—</td><td>identifiant externe ou référence</td><td class="doc">MCD</td></tr>
+        <tr><td>password</td><td>texte</td><td>8–100</td><td>élémentaire</td><td>—</td><td>obligatoire, stocké sécurisé</td><td class="doc">MCD</td></tr>
+        <tr><td>role</td><td>texte</td><td>1–50</td><td>élémentaire</td><td>—</td><td>valeurs contrôlées</td><td class="doc">MCD</td></tr>
+        <tr><td>created_at</td><td>date</td><td>ISO 8601</td><td>élémentaire</td><td>généré backend</td><td>non modifiable</td><td class="doc">MCD</td></tr>
+        <tr><td>updated_at</td><td>date</td><td>ISO 8601</td><td>élémentaire</td><td>mis à jour backend</td><td>non modifiable</td><td class="doc">MCD</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Coach -->
+    <div class="entity-title">Coach</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>auto-incrément backend</td><td>unique, obligatoire</td><td class="doc">MCD</td></tr>
+        <tr><td>specialite</td><td>texte</td><td>0–100</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">MCD</td></tr>
+        <tr><td>experience_years</td><td>numérique</td><td>0–99</td><td>élémentaire</td><td>—</td><td>entier positif</td><td class="doc">MCD</td></tr>
+        <tr><td>disponibilites</td><td>texte</td><td>0–200</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">MCD</td></tr>
+        <tr><td>avatar_url</td><td>URL</td><td>0–2048</td><td>élémentaire</td><td>—</td><td>optionnel</td><td class="doc">MCD</td></tr>
+      </tbody>
+    </table>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dictionnaire de données - EnergieFit</title>
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; background:#fff; color:#111; padding:20px}
+    h1{font-size:20px;margin-bottom:4px}
+    p.lead{margin-top:0;margin-bottom:16px;color:#444}
+    .container{width:1200px}
+    table{border-collapse:collapse;width:100%;margin-bottom:20px;table-layout:fixed}
+    th,td{border:1px solid #d0d7db;padding:8px;text-align:left;vertical-align:top;font-size:12px}
+    th{background:#f5f7f9;font-weight:700}
+    .entity-title{background:#eaf6ee;font-weight:700;font-size:13px;padding:10px;margin-top:18px}
+    .doc{font-size:11px;color:#333}
+    .col-champ{width:140px}
+    .col-format{width:100px}
+    .col-long{width:90px}
+    .col-type{width:90px}
+    .col-calc{width:170px}
+    .col-gestion{width:220px}
+    .col-doc{width:200px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dictionnaire de données — EnergieFit</h1>
+    <p class="lead">Résumé des entités et règles (nom, format, longueur, type, calcul, gestion, document source).</p>
+
+    <!-- Coach -->
+    <div class="entity-title">Coach</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>auto-incrément backend</td><td>unique, obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>nom</td><td>texte</td><td>1–100</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts</td></tr>
+        <tr><td>specialite</td><td>texte</td><td>0–100</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts</td></tr>
+        <tr><td>experience</td><td>numérique</td><td>0–999</td><td>élémentaire</td><td>—</td><td>entier positif</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts</td></tr>
+        <tr><td>disponibilite</td><td>texte</td><td>0–200</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts</td></tr>
+        <tr><td>description</td><td>texte</td><td>0–1000</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts</td></tr>
+        <tr><td>avatarUrl</td><td>URL</td><td>0–2048</td><td>élémentaire</td><td>peut être généré via /save-image</td><td>URL valide si présent</td><td class="doc">EnergieFit/front/src/app/interface/coach.ts<br>EnergieFit/backend/index.js</td></tr>
+      </tbody>
+    </table>
+
+    <!-- DemandeAccompagnement -->
+    <div class="entity-title">DemandeAccompagnement</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>auto-incrément backend</td><td>unique</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>nom</td><td>texte</td><td>1–100</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>prenom</td><td>texte</td><td>1–100</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>email</td><td>email</td><td>5–254</td><td>élémentaire</td><td>—</td><td>obligatoire, format correct</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>objectifSportif</td><td>texte</td><td>1–200</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>niveau</td><td>texte</td><td>1–50</td><td>élémentaire</td><td>—</td><td>valeurs contrôlées (Débutant/...)</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>coachId</td><td>numérique</td><td>entier</td><td>élémentaire (FK)</td><td>—</td><td>référence à Coach.id</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>sportifId</td><td>numérique</td><td>entier</td><td>élémentaire (FK)</td><td>—</td><td>référence à Sportif.id</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>commentaire</td><td>texte</td><td>0–1000</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>dateDemande</td><td>date</td><td>ISO 8601</td><td>élémentaire</td><td>si manquante → backend = now</td><td>optionnel</td><td class="doc">EnergieFit/back/eindex.js<br>EnergieFit/front/src/app/interface/demande-accompagnement.ts</td></tr>
+        <tr><td>statut</td><td>texte</td><td>1–50</td><td>élémentaire</td><td>—</td><td>valeurs possibles: En attente, ...</td><td class="doc">EnergieFit/front/src/app/interface/demande-accompagnement.ts<br>EnergieFit/backend/index.js</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Sportif -->
+    <div class="entity-title">Sportif</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>auto-incrément backend</td><td>unique</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>nom</td><td>texte</td><td>1–100</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts</td></tr>
+        <tr><td>objectif</td><td>texte</td><td>1–200</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts</td></tr>
+        <tr><td>niveau</td><td>texte</td><td>1–50</td><td>élémentaire</td><td>—</td><td>contrôlé</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts</td></tr>
+        <tr><td>coachId</td><td>numérique</td><td>entier</td><td>élémentaire (FK)</td><td>—</td><td>référence à Coach.id</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>email</td><td>email</td><td>5–254</td><td>élémentaire</td><td>—</td><td>optionnel</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts</td></tr>
+        <tr><td>commentaire</td><td>texte</td><td>0–1000</td><td>élémentaire</td><td>—</td><td>facultatif</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts</td></tr>
+        <tr><td>avatarUrl</td><td>URL</td><td>0–2048</td><td>élémentaire</td><td>peut pointer vers /uploads</td><td>optionnel</td><td class="doc">EnergieFit/front/src/app/interface/sportif.ts</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Progression -->
+    <div class="entity-title">Progression</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>auto-incrément backend</td><td>unique</td><td class="doc">EnergieFit/front/src/app/interface/progression.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>sportifId</td><td>numérique</td><td>entier</td><td>élémentaire (FK)</td><td>—</td><td>référence à Sportif.id</td><td class="doc">EnergieFit/front/src/app/interface/progression.ts<br>EnergieFit/backend/index.js</td></tr>
+        <tr><td>progression</td><td>numérique</td><td>0–100</td><td>élémentaire</td><td>pourcentage</td><td>borne 0–100</td><td class="doc">EnergieFit/front/src/app/interface/progression.ts<br>EnergieFit/backend/index.js</td></tr>
+      </tbody>
+    </table>
+
+    <!-- UtilisateurApi -->
+    <div class="entity-title">UtilisateurApi</div>
+    <table>
+      <thead>
+        <tr><th class="col-champ">Champ</th><th class="col-format">Format</th><th class="col-long">Longueur</th><th class="col-type">Type</th><th class="col-calc">Règle de calcul</th><th class="col-gestion">Règle de gestion</th><th class="col-doc">Document</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>id</td><td>numérique</td><td>entier</td><td>élémentaire</td><td>—</td><td>unique</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>name</td><td>texte</td><td>1–100</td><td>élémentaire</td><td>—</td><td>obligatoire</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>username</td><td>texte</td><td>3–50</td><td>élémentaire</td><td>—</td><td>unique si applicable</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>email</td><td>email</td><td>5–254</td><td>élémentaire</td><td>—</td><td>format email valide</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>phone</td><td>texte</td><td>5–20</td><td>élémentaire</td><td>—</td><td>optionnel</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>website</td><td>URL</td><td>0–2048</td><td>élémentaire</td><td>—</td><td>optionnel</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>address.street</td><td>texte</td><td>0–200</td><td>élémentaire</td><td>—</td><td>optionnel</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+        <tr><td>address.city</td><td>texte</td><td>0–100</td><td>élémentaire</td><td>—</td><td>optionnel</td><td class="doc">EnergieFit/front/src/app/interface/utilisateur-api.ts</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
